@@ -1,0 +1,234 @@
+{
+  "format": "maketrika",
+  "version": 1,
+  "geometryVersion": 2,
+  "name": "Arduino Nano — управление двумя сервоприводами",
+  "components": [
+    {
+      "id": "cc581c59-af27-40dd-8898-acc75ce274e0",
+      "type": "nano",
+      "x": 564.48,
+      "y": 64,
+      "rotation": 0,
+      "mirrored": false,
+      "props": {
+        "mcu": "atmega328p"
+      },
+      "program": {
+        "code": "#include <Servo.h>\n\nServo servo1;\nServo servo2;\n\nvoid setup() {\n  Serial.begin(9600);\n\n  servo1.attach(9, 1000, 2000);\n  servo2.attach(10, 1000, 2000);\n\n  servo1.write(90);\n  servo2.write(90);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    // Получаем строку SERVO|30|150 без точки с запятой\n    String command = Serial.readStringUntil(';');\n    command.trim();\n\n    // Находим оба разделителя\n    int first = command.indexOf('|');\n    int second = command.indexOf('|', first + 1);\n\n    if (command.substring(0, first) != \"SERVO\" || second == -1) return;\n\n    // Вырезаем углы из строки и превращаем их в числа\n    int angle1 = command.substring(first + 1, second).toInt();\n    int angle2 = command.substring(second + 1).toInt();\n\n    if (angle1 < 0 || angle1 > 180 || angle2 < 0 || angle2 > 180) return;\n\n    servo1.write(angle1);\n    servo2.write(angle2);\n    Serial.println(\"OK\");\n  }\n}\n",
+        "libraries": [],
+        "libraryIncludes": [],
+        "userLibraries": [],
+        "files": [],
+        "blocks": null
+      }
+    },
+    {
+      "id": "f6504442-023d-4ebf-93d0-2668652661a1",
+      "type": "sg90",
+      "x": 9.448818897637807,
+      "y": 35.84251968503936,
+      "rotation": 0,
+      "mirrored": false,
+      "props": {
+        "pulseProfile": "standard",
+        "torqueLoadKgCm": 0,
+        "burned": false,
+        "burnAngleDeg": 90
+      }
+    },
+    {
+      "id": "9e077212-05c3-4c86-8f91-b090021d62b0",
+      "type": "sg90",
+      "x": 9.448818897637807,
+      "y": 323.84251968503935,
+      "rotation": 0,
+      "mirrored": false,
+      "props": {
+        "pulseProfile": "standard",
+        "torqueLoadKgCm": 0,
+        "burned": false,
+        "burnAngleDeg": 90
+      }
+    },
+    {
+      "id": "bfa63c51-96b7-4b29-8c7b-b1538825f553",
+      "type": "supply",
+      "x": 554.5,
+      "y": 274.25,
+      "rotation": 0,
+      "mirrored": false,
+      "props": {
+        "voltage": 5,
+        "voltageRange": 10,
+        "currentLimit": 2,
+        "protection": false,
+        "enabled": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "74f5bd79-0538-474a-bc1b-5ec4c379d0f5",
+      "a": "f6504442-023d-4ebf-93d0-2668652661a1:SIG",
+      "b": "cc581c59-af27-40dd-8898-acc75ce274e0:D9",
+      "color": "#f28a19",
+      "width": 5,
+      "points": [
+        {
+          "x": 528,
+          "y": 144
+        },
+        {
+          "x": 528,
+          "y": 0
+        },
+        {
+          "x": 648,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "3a8d301e-db9f-47e4-be09-3bdfedef9c19",
+      "a": "9e077212-05c3-4c86-8f91-b090021d62b0:SIG",
+      "b": "cc581c59-af27-40dd-8898-acc75ce274e0:D10",
+      "color": "#1686d1",
+      "width": 5,
+      "points": [
+        {
+          "x": 512,
+          "y": 432
+        },
+        {
+          "x": 512,
+          "y": 24
+        },
+        {
+          "x": 632,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "id": "c2d75144-a068-4461-9fa9-f6c8d00a8e21",
+      "a": "f6504442-023d-4ebf-93d0-2668652661a1:VCC",
+      "b": "bfa63c51-96b7-4b29-8c7b-b1538825f553:+",
+      "color": "#e02d36",
+      "width": 5,
+      "points": [
+        {
+          "x": 448,
+          "y": 160
+        },
+        {
+          "x": 448,
+          "y": 608
+        },
+        {
+          "x": 752,
+          "y": 608
+        }
+      ]
+    },
+    {
+      "id": "8551f36c-9c66-4748-8f32-35cc76c5bb7a",
+      "a": "f6504442-023d-4ebf-93d0-2668652661a1:GND",
+      "b": "bfa63c51-96b7-4b29-8c7b-b1538825f553:-",
+      "color": "#282d35",
+      "width": 5,
+      "points": [
+        {
+          "x": 480,
+          "y": 176
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 816,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7c5d01ca-e9d2-4e6e-91df-87ae464904cd",
+      "a": "9e077212-05c3-4c86-8f91-b090021d62b0:VCC",
+      "b": "bfa63c51-96b7-4b29-8c7b-b1538825f553:+",
+      "color": "#e02d36",
+      "width": 5,
+      "points": [
+        {
+          "x": 448,
+          "y": 448
+        },
+        {
+          "x": 448,
+          "y": 608
+        },
+        {
+          "x": 752,
+          "y": 608
+        }
+      ]
+    },
+    {
+      "id": "308cff14-0d11-4455-8b52-03c6f5f5e790",
+      "a": "9e077212-05c3-4c86-8f91-b090021d62b0:GND",
+      "b": "bfa63c51-96b7-4b29-8c7b-b1538825f553:-",
+      "color": "#282d35",
+      "width": 5,
+      "points": [
+        {
+          "x": 480,
+          "y": 464
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 816,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "a84bbe46-1d21-47e1-a6d9-93c78753bde4",
+      "a": "cc581c59-af27-40dd-8898-acc75ce274e0:GND2",
+      "b": "bfa63c51-96b7-4b29-8c7b-b1538825f553:-",
+      "color": "#282d35",
+      "width": 5,
+      "points": [
+        {
+          "x": 808,
+          "y": 224
+        },
+        {
+          "x": 944,
+          "y": 224
+        },
+        {
+          "x": 944,
+          "y": 640
+        },
+        {
+          "x": 816,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "code": "#include <Servo.h>\n\nServo servo1;\nServo servo2;\n\nvoid setup() {\n  Serial.begin(9600);\n\n  servo1.attach(9, 1000, 2000);\n  servo2.attach(10, 1000, 2000);\n\n  servo1.write(90);\n  servo2.write(90);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    // Получаем строку SERVO|30|150 без точки с запятой\n    String command = Serial.readStringUntil(';');\n    command.trim();\n\n    // Находим оба разделителя\n    int first = command.indexOf('|');\n    int second = command.indexOf('|', first + 1);\n\n    if (command.substring(0, first) != \"SERVO\" || second == -1) return;\n\n    // Вырезаем углы из строки и превращаем их в числа\n    int angle1 = command.substring(first + 1, second).toInt();\n    int angle2 = command.substring(second + 1).toInt();\n\n    if (angle1 < 0 || angle1 > 180 || angle2 < 0 || angle2 > 180) return;\n\n    servo1.write(angle1);\n    servo2.write(angle2);\n    Serial.println(\"OK\");\n  }\n}\n",
+  "libraries": [],
+  "libraryIncludes": [],
+  "userLibraries": [],
+  "files": [],
+  "blocks": null,
+  "view": {
+    "x": 58,
+    "y": 62,
+    "scale": 0.8
+  }
+}

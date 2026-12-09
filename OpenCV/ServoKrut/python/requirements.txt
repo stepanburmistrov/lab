@@ -1,0 +1,6 @@
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+pyserial==3.5
+jax==0.4.35
+jaxlib==0.4.35
